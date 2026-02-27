@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Egg ($SEGG)</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Orbitron',sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#000,#1a1a1a,#2b2b2b,#111);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+header{
+padding:30px;
+font-size:32px;
+text-shadow:0 0 20px silver;
+}
+
+.silver-hero{
+width:130px;
+height:170px;
+margin:20px auto;
+border-radius:50% 50% 45% 45%;
+background:radial-gradient(circle at 30% 30%,#fff,#c0c0c0,#777);
+box-shadow:0 0 40px silver;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.section{
+padding:60px 20px;
+max-width:900px;
+margin:30px auto;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 20px rgba(192,192,192,0.3);
+}
+
+h2{ text-shadow:0 0 10px silver; }
+
+a{
+color:silver;
+text-decoration:none;
+}
+
+iframe{
+border-radius:15px;
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:silver;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+#gameArea{
+position:relative;
+width:100%;
+height:420px;
+background:rgba(0,0,0,0.6);
+overflow:hidden;
+border-top:2px solid silver;
+border-bottom:2px solid silver;
+}
+
+#basket{
+position:absolute;
+bottom:10px;
+width:120px;
+height:50px;
+background:linear-gradient(to bottom,#ddd,#999);
+border-radius:0 0 60px 60px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.silver-egg{
+width:50px;
+height:65px;
+border-radius:50% 50% 45% 45%;
+background:radial-gradient(circle at 30% 30%,#ffffff,#c0c0c0,#777);
+position:absolute;
+}
+
+footer{
+padding:20px;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>🥈 Silver Egg ($SEGG)</header>
+
+<div class="silver-hero"></div>
+
+<div class="section">
+<h2>About</h2>
+<p>Silver Egg is my first meme coin.</p>
+<p>I created it because I'm sick of getting rugged and wanted to build something transparent, fun, and community-driven.</p>
+<p>No fake promises. Just vibes and growth.</p>
+</div>
+
+<div class="section">
+<h2>Roadmap</h2>
+<p>Phase 1: Launch Silver Egg 🥈</p>
+<p>Phase 2: Grow the community</p>
+<p>Phase 3: Expand games & NFTs</p>
+<p>Phase 4: Moon mission 🚀</p>
+</div>
+
+<div class="section">
+<h2>Live Token Info</h2>
+
+<p><strong>Contract:</strong><br>
+2NLtrMw8TdA9JUoNLEC8EBTMwcwabLat9ZTpcyxcpump
+</p>
+
+<p>
+<a href="https://dexscreener.com/solana/2NLtrMw8TdA9JUoNLEC8EBTMwcwabLat9ZTpcyxcpump" target="_blank">
+View Live Chart (DexScreener)
+</a>
+</p>
+
+<p>
+<a href="https://jup.ag/swap/2NLtrMw8TdA9JUoNLEC8EBTMwcwabLat9ZTpcyxcpump" target="_blank">
+Buy on Jupiter
+</a>
+</p>
+
+<iframe 
+src="https://dexscreener.com/solana/2NLtrMw8TdA9JUoNLEC8EBTMwcwabLat9ZTpcyxcpump?embed=1&theme=dark"
+width="100%" 
+height="500">
+</iframe>
+
+</div>
+
+<div class="section">
+<h2>Catch The Silver Eggs 🎮</h2>
+
+<div>
+Score: <span id="score">0</span> |
+High Score: <span id="highScore">0</span> |
+Lives: <span id="lives">❤️❤️❤️</span>
+</div>
+
+<br>
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea">
+<div id="basket"></div>
+</div>
+
+</div>
+
+<footer>
+Not financial advice. This is a meme coin.
+</footer>
+
+<script>
+let score=0,lives=3,speed=3;
+let highScore=localStorage.getItem("silverEggHigh")||0;
+document.getElementById("highScore").innerText=highScore;
+const basket=document.getElementById("basket");
+const gameArea=document.getElementById("gameArea");
+let gameInterval;
+
+document.addEventListener("mousemove",e=>{
+basket.style.left=e.clientX-60+"px";
+});
+document.addEventListener("touchmove",e=>{
+basket.style.left=e.touches[0].
